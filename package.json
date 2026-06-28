@@ -1,6 +1,6 @@
 {
-  "name": "@lox-audioserver/node-snapcast",
-  "version": "0.2.0",
+  "name": "@sonn-audio/node-snapcast",
+  "version": "0.2.1",
   "description": "Node.js Snapcast-compatible server core.",
   "type": "module",
   "main": "dist/index.js",
@@ -11,7 +11,12 @@
     "test": "npm run build",
     "prepare": "npm run build"
   },
-  "keywords": ["snapcast", "audio", "protocol", "sync"],
+  "keywords": [
+    "snapcast",
+    "audio",
+    "protocol",
+    "sync"
+  ],
   "author": "",
   "license": "MIT",
   "repository": {
