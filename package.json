@@ -1,6 +1,6 @@
 {
   "name": "@sonn-audio/node-snapcast",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Node.js Snapcast-compatible server core.",
   "type": "module",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lox-audioserver/node-snapcast.git"
+    "url": "git+https://github.com/sonn-audio/node-snapcast.git"
   },
   "devDependencies": {
     "@types/node": "^20.10.6",
