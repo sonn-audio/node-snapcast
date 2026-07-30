@@ -1,18 +1,18 @@
 # node-snapcast
 
-TypeScript/Node.js Snapcast-compatible core. It provides WebSocket + TCP transport handling and a JSON-RPC status/control surface, while delegating playback state and commands via hooks. It is used by lox-audioserver but is generic enough to embed elsewhere.
+TypeScript/Node.js Snapcast-compatible core. It provides WebSocket + TCP transport handling and a JSON-RPC status/control surface, while delegating playback state and commands via hooks. It is used by Sonn core but is generic enough to embed elsewhere.
 
 ## Install
 
 ```sh
-npm install @lox-audioserver/node-snapcast
+npm install @sonn-audio/node-snapcast
 ```
 
 ## Quickstart (shared HTTP server)
 
 ```ts
 import http from 'node:http';
-import { SnapcastCore } from '@lox-audioserver/node-snapcast';
+import { SnapcastCore } from '@sonn-audio/node-snapcast';
 
 const core = new SnapcastCore({
   hooks: {
@@ -46,7 +46,7 @@ server.listen(7090);
 ## Pushing audio
 
 ```ts
-import { SnapcastCore } from '@lox-audioserver/node-snapcast';
+import { SnapcastCore } from '@sonn-audio/node-snapcast';
 
 const core = new SnapcastCore();
 const pcmStream = getPcmReadableStreamSomehow();
@@ -66,7 +66,7 @@ If you want to support native Snapclient TCP connections, accept sockets and pas
 
 ```ts
 import net from 'node:net';
-import { SnapcastCore } from '@lox-audioserver/node-snapcast';
+import { SnapcastCore } from '@sonn-audio/node-snapcast';
 
 const core = new SnapcastCore();
 const server = net.createServer((socket) => core.handleTcpConnection(socket));
