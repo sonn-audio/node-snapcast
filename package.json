@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc -b",
     "clean": "rm -rf dist",
-    "test": "npm run build",
+    "test": "npm run build && node --test",
     "prepare": "npm run build"
   },
   "keywords": [

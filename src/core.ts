@@ -289,9 +289,11 @@ export class SnapcastCore {
       this.streams.has(streamId) ||
       Array.from(this.clients).some((client) => client.streamId === streamId);
     this.clearStream(streamId);
+    // The id can be taken over by a new stream while this one is still closing, so everything
+    // below looks at this stream's own entry, never at whatever the id holds now.
+    const isCurrent = (): boolean => !active.closed && this.streams.get(streamId) === active;
     const waitForClient = async (): Promise<void> => {
-      const active = this.streams.get(streamId);
-      if (!active || active.closed) return;
+      if (!isCurrent()) return;
       if (typeof (stream as any).pause === 'function') {
         try {
           (stream as any).pause();
@@ -304,12 +306,11 @@ export class SnapcastCore {
         active.waitForClientResolve = undefined;
       }
       await new Promise<void>((resolve) => {
-        const latest = this.streams.get(streamId);
-        if (!latest || latest.closed) {
+        if (!isCurrent()) {
           resolve();
           return;
         }
-        latest.waitForClientResolve = resolve;
+        active.waitForClientResolve = resolve;
       });
     };
 
@@ -320,8 +321,7 @@ export class SnapcastCore {
           await waitForClient();
         }
         for await (const chunk of stream as any) {
-          const active = this.streams.get(streamId);
-          if (!active || active.closed) return;
+          if (!isCurrent()) return;
           if (!this.hasActiveClient(streamId)) {
             await waitForClient();
             continue;
@@ -339,7 +339,9 @@ export class SnapcastCore {
         this.log.debug('snapcast stream error', { zoneId, message });
       } finally {
         this.log.debug('snapcast stream closed', { zoneId });
-        this.clearStream(streamId);
+        if (isCurrent()) {
+          this.clearStream(streamId);
+        }
       }
     };
 
@@ -355,13 +357,10 @@ export class SnapcastCore {
       waitingForClient: false,
       closed: false,
       cleanup: () => {
-        const current = this.streams.get(streamId);
-        if (current) {
-          current.closed = true;
-          if (current.waitForClientResolve) {
-            current.waitForClientResolve();
-            current.waitForClientResolve = undefined;
-          }
+        active.closed = true;
+        if (active.waitForClientResolve) {
+          active.waitForClientResolve();
+          active.waitForClientResolve = undefined;
         }
         if (typeof (stream as any).destroy === 'function') {
           (stream as any).destroy();
