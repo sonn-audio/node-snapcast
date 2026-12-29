@@ -1,6 +1,6 @@
 {
   "name": "@sonn-audio/node-snapcast",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Node.js Snapcast-compatible server core.",
   "type": "module",
   "main": "dist/index.js",
